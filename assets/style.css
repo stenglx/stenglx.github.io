@@ -294,14 +294,12 @@ h1,h2,.title,.pub-title,.profile-name,.interest-grid h3,.content-entry h2{font-v
 @media(min-width:1101px){.portrait-wrap{width:220px}}
 @media(min-width:1200px){.page-cv .timeline{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 
-/* Modern page headings. */
+/* Simple page headings. */
 main{padding-top:40px}
-.hero-text .eyebrow,.page-heading .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--pearl);border:1px solid var(--line);letter-spacing:1.6px;line-height:1.4}
-.hero-text .eyebrow::before,.page-heading .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.hero-text .eyebrow,.page-heading .eyebrow{display:inline-block;padding:0;border:0;background:none;letter-spacing:1px;line-height:1.5}
 .page-heading{padding:8px 0 0;border-bottom:0;margin-bottom:40px}
 .page-heading .eyebrow{margin-bottom:18px}
 .inner-page .page-heading h1{font-size:clamp(36px,4vw,52px);line-height:1.1;letter-spacing:-1px}
-.page-heading::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--berry),var(--accent));margin-top:24px}
 @media(max-width:760px){
  main{padding-top:28px}
  .page-heading{margin-bottom:28px}
@@ -310,8 +308,9 @@ main{padding-top:40px}
 /* Menu bar: classic tabs, larger text. */
 .top-nav{padding:4px 0 18px;border-bottom:1px solid var(--line)}
 .top-nav ul{gap:4px}
-.top-nav a{padding:10px 14px;font-size:15.5px;font-weight:500;letter-spacing:0;color:var(--muted);border-radius:10px}
-.top-nav a:hover,.top-nav a[aria-current=page]{background:var(--rose);color:var(--plum)}
+.top-nav a{padding:10px 14px;font-size:15.5px;font-weight:500;letter-spacing:0;color:var(--muted);border-radius:0}
+.top-nav a:hover,.top-nav a[aria-current=page]{background:transparent;color:var(--plum)}
+.top-nav a:hover{text-decoration:underline}
 .top-nav a[aria-current=page]{font-weight:600;box-shadow:inset 0 -2px 0 var(--berry)}
 @media(max-width:1100px){.top-nav a{font-size:14.5px;padding:9px 12px}}
 @media(max-width:760px){.top-nav{padding:0 0 14px}.top-nav a{font-size:14px;padding:8px 10px}}
@@ -333,7 +332,10 @@ main{padding-top:40px}
  .main-content{padding:32px 36px}
 }
 
-/* Home page "Latest news" box. */
+/* Homepage notes sit lightly beside the introduction. */
+.news-box{background:none;border:0;border-radius:0;padding:4px 0 4px 24px;border-left:1px solid var(--line)}
+.page-index .actions .text-link{padding:10px 0;font-weight:500}
+.page-index .about-note{border-top:0}
 .glance-more{display:inline-block;margin-top:14px;font-size:14px}
 #news-title{scroll-margin-top:24px}
 
@@ -375,3 +377,5 @@ main{padding-top:40px}
 /* Sidebar details were hard to read: affiliation, location and supervisor a bit larger. */
 .affiliation,.profile-location{font-size:14px}
 .supervisor{font-size:13px}
+
+.main-statement{max-width:680px;margin:28px 0 12px;padding:0;font-size:15px;line-height:1.7;color:var(--muted)}
