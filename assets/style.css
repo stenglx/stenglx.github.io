@@ -1,4 +1,4 @@
-:root{--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--plum:#420039;--berry:#701B50;--accent:#D99AAF;--mauve:#E3C9D7;--pearl:#F4ECF0;--ink:#1f0a1c;--muted:#5c4757;--pink:var(--berry);--rose:var(--pearl);--line:#E3C9D7;--paper:#FFFFFF;--lavender:var(--mauve)}
+:root{--serif:var(--sans);--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--plum:#420039;--berry:#701B50;--accent:#D99AAF;--mauve:#E3C9D7;--pearl:#F4ECF0;--ink:#1f0a1c;--muted:#5c4757;--pink:var(--berry);--rose:var(--pearl);--line:#E3C9D7;--paper:#FFFFFF;--lavender:var(--mauve)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -320,7 +320,7 @@ main{padding-top:40px}
 .profile-card{box-shadow:none}
 @media(min-width:761px){
  .layout{max-width:none;margin:0;padding:0;grid-template-columns:340px minmax(0,1fr);gap:0}
- #profile{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,#F4ECF0 0%,#E3C9D7 100%);border-right:1px solid #E3C9D7}
+ #profile{position:sticky;top:0;height:100vh;overflow:auto;background:var(--mauve) linear-gradient(180deg,var(--pearl),var(--mauve));border-right:1px solid var(--line)}
  .profile-card{position:static;min-height:100%;background:none;border:0;border-radius:0;padding:44px 34px;display:flex;flex-direction:column;justify-content:center}
  .portrait-wrap{width:auto;max-width:none;margin:0 -14px}
  .main-content{padding:40px 64px 48px;max-width:1120px}
@@ -372,10 +372,258 @@ main{padding-top:40px}
 .glance-more{font-size:15px}
 @media(max-width:760px){.pdf-btn{font-size:14.5px;padding:12px 18px}}
 
-/* Picture is cropped to the drawing (no background hearts), so show it at its own shape. */
-.avatar{aspect-ratio:480/495;object-fit:contain}
+/* Keep the portrait compact so the profile and contact links fit together. */
+.profile-card .portrait-wrap {
+  width: min(100%, 200px);
+  margin: 0 auto;
+}
+.avatar {
+  height: auto;
+  aspect-ratio: 480 / 495;
+  object-fit: contain;
+}
+.news-box h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .profile-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  .profile-card .portrait-wrap {
+    width: 100%;
+  }
+}
 /* Sidebar details were hard to read: affiliation, location and supervisor a bit larger. */
 .affiliation,.profile-location{font-size:14px}
 .supervisor{font-size:13px}
 
 .main-statement{max-width:680px;margin:28px 0 12px;padding:0;font-size:15px;line-height:1.7;color:var(--muted)}
+
+/* Keep the profile concise and supporting information easy to reveal. */
+.profile-card .affiliation{margin:8px 0 22px}
+.profile-links{display:grid;gap:10px}
+.profile-links .profile-scholar{margin:0}
+.page-publications .page-heading{margin-bottom:24px}
+.research-lead{padding-bottom:16px}
+.research-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;max-width:680px;margin:18px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.research-interests li::marker{color:var(--berry)}
+.disclosure{margin:12px 0 0}
+.disclosure>summary{width:fit-content;max-width:100%;padding:8px 0;color:var(--berry);font-size:14px;font-weight:500;cursor:pointer}
+.disclosure>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.disclosure>summary:focus-visible{outline:3px solid var(--berry);outline-offset:4px;border-radius:2px}
+.disclosure>summary::marker{color:var(--berry)}
+.pub-details{margin:2px 0 6px}
+.pub-details .pub-abstract{margin:4px 0 12px}
+.pub-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.pub-links .text-link{font-size:14px}
+.course-topics{border-top:1px solid var(--line);padding-top:6px}
+.course-topics>ul{margin-top:8px}
+.page-cv .cv-history{border-top:1px solid var(--line);padding:10px 0;margin:0}
+.page-cv .cv-history>summary{font-size:18px;color:var(--plum);padding:10px 0}
+.disclosure-meta{display:inline-block;margin-left:12px;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted)}
+.page-cv .cv-history .timeline{margin:12px 0 24px}
+@media(max-width:760px){
+ .profile-card .affiliation{display:block;grid-column:2;grid-row:3;font-size:12px;margin:6px 0 0}
+ .profile-links{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+ .profile-links a{flex:1;justify-content:center;padding:10px 12px;font-size:14px;white-space:nowrap}
+ .profile-links .profile-contact{border:1px solid var(--accent)}
+ .research-interests{grid-template-columns:1fr;gap:4px}
+}
+
+/* Reserve filled buttons for the main homepage action. */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+}
+.profile-links .profile-scholar,
+.profile-links .profile-contact,
+.pub-links .pdf-btn {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  padding: 6px 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--berry);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
+}
+.profile-links a:hover,
+.pub-links .pdf-btn:hover {
+  color: var(--plum);
+  text-decoration-thickness: 2px;
+}
+.hero h1,
+.inner-page .page-heading h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+}
+.inner-page .pub-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .profile-links {
+    justify-content: flex-start;
+  }
+}
+
+.selected-research {
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+.selected-research h2 {
+  margin: 0 0 20px;
+}
+.selected-research-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.selected-research-list article {
+  padding: 18px 20px;
+  background: var(--pearl);
+  border-top: 2px solid var(--accent);
+}
+.selected-research-list h3 {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.selected-research-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.selected-research-list .selected-venue {
+  margin-bottom: 8px;
+  color: var(--berry);
+  font-size: 13px;
+}
+
+/* The homepage introduction spans the space previously shared with news. */
+.page-index .hero {
+  display: block;
+}
+
+.selected-research-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.selected-research-list h3 {
+  color: var(--plum);
+}
+.selected-action {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (min-width: 1050px) {
+  .selected-research-list article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+  .selected-research-list article > :not(.selected-action) {
+    grid-column: 1;
+  }
+  .selected-action {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+.selected-research h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--plum);
+}
+.home-note {
+  padding-top: 24px;
+}
+.home-note h2 {
+  margin: 0 0 8px;
+}
+.home-note p {
+  max-width: 680px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .page-index .hero h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Publication cards put the citation first and keep actions in a separate row. */
+.publication-catalog {
+  display: grid;
+  gap: 14px;
+  padding-top: 12px;
+}
+.inner-page .site-card {
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--paper);
+  scroll-margin-top: 20px;
+}
+.publication-catalog .pub:target {
+  border-inline-start-color: var(--berry);
+  background: var(--pearl);
+}
+.publication-catalog .pub-title {
+  max-width: 62ch;
+  font-size: clamp(18px, 2vw, 22px);
+  margin-bottom: 5px;
+}
+.publication-catalog .pub-authors {
+  margin-bottom: 10px;
+}
+.publication-catalog .pub-venue {
+  gap: 5px 10px;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.publication-catalog .badge {
+  background: var(--pearl);
+  color: var(--plum);
+}
+.publication-catalog .badge-status {
+  background: var(--mauve);
+}
+.publication-catalog .pub-links {
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.publication-catalog .pub-details {
+  margin: 4px 0 0;
+}
+
+/* Apply the same card rhythm to courses, news, and personal entries. */
+.inner-page .content-entry.site-card {
+  margin-bottom: 14px;
+}
+.inner-page .site-card > :last-child {
+  margin-bottom: 0;
+}
+.inner-page .site-card > h2,
+.inner-page .site-card .cv-entry-body > h3 {
+  color: var(--plum);
+  font-weight: 600;
+}
+.page-cv .timeline {
+  gap: 14px;
+}
